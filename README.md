@@ -127,3 +127,7 @@ PYTHONPATH=. .venv/bin/pytest -v
 cd frontend
 npx tsc --noEmit && npm run build
 ```
+
+## Сопровождение и перенос на VPS
+
+Подробная шпаргалка по работе с GitHub, Vercel, Render, замене БД на Neon и пошаговому развёртыванию на собственном **Ubuntu VPS** находится в файле [MAINTENANCE.md](./MAINTENANCE.md).
