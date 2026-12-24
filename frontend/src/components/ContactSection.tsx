@@ -79,7 +79,7 @@ export function ContactSection() {
               <span className="text-cyan-500">focus:</span> Web Apps · AI Agents · Automation
             </div>
             <div>
-              <span className="text-cyan-500">email:</span> hello@unix.kz
+              <span className="text-cyan-500">email:</span> unixsoft.kz@gmail.com
             </div>
           </div>
         </div>
