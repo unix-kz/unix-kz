@@ -1,0 +1,266 @@
+import { Language } from "./types";
+
+export const translations = {
+  ru: {
+    nav: {
+      services: "Услуги",
+      projects: "Проекты",
+      estimator: "Калькулятор",
+      contact: "Контакты",
+      cta: "Обсудить проект",
+    },
+    hero: {
+      badge: "AI-First Digital Agency · Алматы / Global",
+      titleStart: "Создаём веб-приложения,",
+      titleAccent: "AI-агентов и автоматизацию",
+      subtitle:
+        "Unix.kz — цифровое агентство полного цикла. Проектируем масштабируемые веб-платформы, внедряем искусственный интеллект и устраняем рутинные процессы.",
+      primaryCta: "Рассчитать проект",
+      secondaryCta: "Смотреть кейсы",
+      terminalTitle: "unix-kz-agent — pipeline.py",
+      terminalLines: [
+        "$ unix deploy --stack nextjs,fastapi,llm",
+        "✓ Initializing AI Document Agent... [97.4% accuracy]",
+        "✓ Connecting ERP & CRM webhooks... [0ms queue lag]",
+        "✓ Scaling web portal in Docker... [READY]",
+      ],
+      stats: [
+        { value: "85%", label: "Снижение ручных операций" },
+        { value: "2–6 нед.", label: "Запуск первого MVP" },
+        { value: "24/7", label: "Автономные AI-агенты" },
+      ],
+    },
+    services: {
+      eyebrow: "Экспертиза",
+      title: "Что мы создаём",
+      subtitle:
+        "Объединяем современную веб-инженерию, языковые модели и надёжную автоматизацию бизнес-процессов.",
+    },
+    projects: {
+      eyebrow: "Портфолио",
+      title: "Реализованные проекты",
+      subtitle: "Продукты и AI-решения, которые уже работают и приносят измеримый результат.",
+      filters: {
+        all: "Все",
+        ai: "AI и Автоматизация",
+        web: "Веб-приложения",
+      },
+      detailsBtn: "Подробнее о кейсе",
+      liveBtn: "Открыть проект",
+      backBtn: "Назад к проектам",
+      challenge: "Задача",
+      solution: "Решение",
+      results: "Результаты",
+      stack: "Технологический стек",
+      discussProject: "Хочу похожий проект",
+    },
+    estimator: {
+      eyebrow: "Оценка стоимости",
+      title: "Калькулятор проекта",
+      subtitle:
+        "Выберите параметры вашего будущего продукта — система мгновенно рассчитает ориентировочный бюджет, сроки и стек.",
+      projectTypeLabel: "Тип решения",
+      projectTypes: {
+        web_app: "Веб-приложение / SaaS",
+        ai_agent: "AI-агент / Обработка данных",
+        automation: "Автоматизация процессов",
+        fullstack_ai: "Веб-платформа + AI",
+      },
+      complexityLabel: "Масштаб и сложность",
+      complexities: {
+        mvp: "MVP (быстрый старт)",
+        standard: "Standard (бизнес-продукт)",
+        enterprise: "Enterprise (высокие нагрузки)",
+      },
+      aiModulesLabel: "AI-модули (опционально)",
+      aiModules: {
+        rag: "RAG по базе знаний",
+        doc_ocr: "OCR + разбор документов",
+        chatbot: "Умный чат-ассистент",
+        workflow_agents: "Мультиагентные пайплайны",
+      },
+      integrationsLabel: "Интеграции (CRM, ERP, Telegram, API)",
+      urgencyLabel: "Темп разработки",
+      urgencies: {
+        normal: "Стандартный",
+        fast: "Ускоренный (Fast-track)",
+      },
+      resultTitle: "Предварительная оценка",
+      budgetLabel: "Ориентировочный бюджет",
+      timelineLabel: "Срок реализации",
+      weeksUnit: "нед.",
+      stackLabel: "Рекомендуемый стек",
+      applyToLead: "Отправить расчёт в заявку",
+      calculating: "Пересчёт...",
+    },
+    contact: {
+      eyebrow: "Связаться с нами",
+      title: "Запустите проект с Unix.kz",
+      subtitle:
+        "Оставьте заявку — мы изучим вашу задачу, предложим архитектуру и вернёмся с детальным планом в течение 24 часов.",
+      nameLabel: "Ваше имя",
+      namePlaceholder: "Алибек",
+      emailLabel: "Email или Telegram",
+      emailPlaceholder: "name@company.kz",
+      companyLabel: "Компания (необязательно)",
+      companyPlaceholder: "Название компании",
+      serviceLabel: "Направление",
+      budgetLabel: "Ориентир по бюджету",
+      messageLabel: "Опишите задачу",
+      messagePlaceholder: "Например: нужен веб-портал и AI-агент для обработки входящих документов...",
+      submitBtn: "Отправить заявку",
+      submitting: "Отправка...",
+      successTitle: "Заявка успешно отправлена!",
+      successText: "Мы сохранили ваше обращение и скоро свяжемся с вами.",
+      errorText: "Не удалось отправить заявку. Проверьте поля или попробуйте позже.",
+    },
+    chat: {
+      title: "Unix.kz AI-консультант",
+      subtitle: "Спросите про стек, сроки, AI-агентов или бюджет",
+      placeholder: "Задайте вопрос...",
+      send: "Отправить",
+      fallbackBadge: "Smart Assistant",
+      llmBadge: "LLM Connected",
+      welcome:
+        "Привет! Я AI-ассистент Unix.kz. Расскажите, какую задачу вы хотите автоматизировать или какое веб-приложение создать?",
+    },
+    footer: {
+      tagline:
+        "Цифровое агентство: веб-приложения, решения на основе искусственного интеллекта и автоматизация рутинных задач.",
+      rights: "Все права защищены.",
+    },
+  },
+  en: {
+    nav: {
+      services: "Services",
+      projects: "Projects",
+      estimator: "Estimator",
+      contact: "Contact",
+      cta: "Start a Project",
+    },
+    hero: {
+      badge: "AI-First Digital Agency · Almaty / Global",
+      titleStart: "We build web apps,",
+      titleAccent: "AI agents & automation",
+      subtitle:
+        "Unix.kz is a full-cycle digital agency. We engineer scalable web platforms, deploy artificial intelligence, and eliminate routine manual tasks.",
+      primaryCta: "Estimate Project",
+      secondaryCta: "View Case Studies",
+      terminalTitle: "unix-kz-agent — pipeline.py",
+      terminalLines: [
+        "$ unix deploy --stack nextjs,fastapi,llm",
+        "✓ Initializing AI Document Agent... [97.4% accuracy]",
+        "✓ Connecting ERP & CRM webhooks... [0ms queue lag]",
+        "✓ Scaling web portal in Docker... [READY]",
+      ],
+      stats: [
+        { value: "85%", label: "Less manual operations" },
+        { value: "2–6 wks", label: "First MVP launch" },
+        { value: "24/7", label: "Autonomous AI agents" },
+      ],
+    },
+    services: {
+      eyebrow: "Capabilities",
+      title: "What We Build",
+      subtitle:
+        "Combining modern web engineering, large language models, and resilient workflow automation.",
+    },
+    projects: {
+      eyebrow: "Portfolio",
+      title: "Featured Projects",
+      subtitle: "Production systems and AI solutions delivering measurable business impact.",
+      filters: {
+        all: "All",
+        ai: "AI & Automation",
+        web: "Web Apps",
+      },
+      detailsBtn: "View Case Study",
+      liveBtn: "Open Live App",
+      backBtn: "Back to Projects",
+      challenge: "The Challenge",
+      solution: "The Solution",
+      results: "Key Results",
+      stack: "Tech Stack",
+      discussProject: "Build Something Similar",
+    },
+    estimator: {
+      eyebrow: "Project Quote",
+      title: "Interactive Estimator",
+      subtitle:
+        "Configure your product parameters to get an instant estimate of budget, timeline, and recommended tech stack.",
+      projectTypeLabel: "Solution Type",
+      projectTypes: {
+        web_app: "Web Application / SaaS",
+        ai_agent: "AI Agent / Data Processing",
+        automation: "Workflow Automation",
+        fullstack_ai: "Web Platform + AI",
+      },
+      complexityLabel: "Scale & Complexity",
+      complexities: {
+        mvp: "MVP (Rapid Launch)",
+        standard: "Standard (Production)",
+        enterprise: "Enterprise (High Load)",
+      },
+      aiModulesLabel: "AI Modules (Optional)",
+      aiModules: {
+        rag: "Knowledge Base RAG",
+        doc_ocr: "OCR + Document Parsing",
+        chatbot: "Smart AI Assistant",
+        workflow_agents: "Multi-Agent Pipelines",
+      },
+      integrationsLabel: "External Integrations (CRM, ERP, Telegram, API)",
+      urgencyLabel: "Delivery Pace",
+      urgencies: {
+        normal: "Standard",
+        fast: "Fast-track",
+      },
+      resultTitle: "Preliminary Estimate",
+      budgetLabel: "Estimated Budget",
+      timelineLabel: "Estimated Timeline",
+      weeksUnit: "weeks",
+      stackLabel: "Recommended Stack",
+      applyToLead: "Send Estimate with Inquiry",
+      calculating: "Calculating...",
+    },
+    contact: {
+      eyebrow: "Get in Touch",
+      title: "Launch with Unix.kz",
+      subtitle:
+        "Tell us about your goals — we will review your requirements, propose an architecture, and reply within 24 hours.",
+      nameLabel: "Your Name",
+      namePlaceholder: "Alex",
+      emailLabel: "Email or Telegram",
+      emailPlaceholder: "name@company.com",
+      companyLabel: "Company (optional)",
+      companyPlaceholder: "Company Inc.",
+      serviceLabel: "Service Area",
+      budgetLabel: "Budget Range",
+      messageLabel: "Project Details",
+      messagePlaceholder: "E.g., we need a web portal and an AI agent to process incoming PDF invoices...",
+      submitBtn: "Submit Inquiry",
+      submitting: "Sending...",
+      successTitle: "Inquiry submitted successfully!",
+      successText: "We have saved your request and will get back to you shortly.",
+      errorText: "Failed to submit inquiry. Please check your inputs or try again.",
+    },
+    chat: {
+      title: "Unix.kz AI Consultant",
+      subtitle: "Ask about stack, timelines, AI agents, or pricing",
+      placeholder: "Ask a question...",
+      send: "Send",
+      fallbackBadge: "Smart Assistant",
+      llmBadge: "LLM Connected",
+      welcome:
+        "Hi! I'm the Unix.kz AI assistant. Tell me what workflow you want to automate or what web app you'd like to build.",
+    },
+    footer: {
+      tagline:
+        "Digital agency specializing in web applications, artificial intelligence solutions, and routine task automation.",
+      rights: "All rights reserved.",
+    },
+  },
+} as const;
+
+export function getDict(lang: Language) {
+  return translations[lang];
+}
