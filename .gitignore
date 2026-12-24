@@ -9,6 +9,7 @@ __pycache__/
 # Next.js
 frontend/.next/
 frontend/out/
+*.tsbuildinfo
 
 # Environment & Local Data
 .env
