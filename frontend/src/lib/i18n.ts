@@ -10,7 +10,7 @@ export const translations = {
       cta: "Обсудить проект",
     },
     hero: {
-      badge: "AI-First Digital Agency · Алматы / Global",
+      badge: "AI-First Digital Agency · Шымкент / Global",
       titleStart: "Создаём веб-приложения,",
       titleAccent: "AI-агентов и автоматизацию",
       subtitle:
@@ -139,7 +139,7 @@ export const translations = {
       cta: "Start a Project",
     },
     hero: {
-      badge: "AI-First Digital Agency · Almaty / Global",
+      badge: "AI-First Digital Agency · Shymkent / Global",
       titleStart: "We build web apps,",
       titleAccent: "AI agents & automation",
       subtitle:
