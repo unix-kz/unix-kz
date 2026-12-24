@@ -80,6 +80,12 @@ npm install
 npm run dev
 ```
 
+### 3. Бесплатный деплой в облако (Vercel + Render/Koyeb + Neon)
+
+1. **База данных (Neon / Supabase)**: создайте бесплатную PostgreSQL-базу и скопируйте строку подключения `DATABASE_URL`.
+2. **Backend (Render / Koyeb)**: подключите репозиторий, выберите `render.yaml` (или `backend/Dockerfile`) и задайте `DATABASE_URL` и `CORS_ORIGINS` (URL вашего фронтенда на Vercel).
+3. **Frontend (Vercel)**: импортируйте репозиторий с корневой папкой `frontend` и задайте `NEXT_PUBLIC_API_URL` (URL вашего бэкенда).
+
 ## Переменные окружения
 
 Скопируйте `.env.example` в `.env` и при необходимости заполните параметры:
