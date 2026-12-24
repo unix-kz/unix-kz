@@ -79,7 +79,24 @@ export function ContactSection() {
               <span className="text-cyan-500">focus:</span> Web Apps · AI Agents · Automation
             </div>
             <div>
-              <span className="text-cyan-500">email:</span> unixsoft.kz@gmail.com
+              <span className="text-cyan-500">email:</span>{" "}
+              <a
+                href="mailto:unixsoft.kz@gmail.com"
+                className="underline decoration-slate-300 underline-offset-4 transition hover:text-cyan-500 dark:decoration-slate-700"
+              >
+                unixsoft.kz@gmail.com
+              </a>
+            </div>
+            <div>
+              <span className="text-cyan-500">github:</span>{" "}
+              <a
+                href="https://github.com/unix-kz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-slate-300 underline-offset-4 transition hover:text-cyan-500 dark:decoration-slate-700"
+              >
+                github.com/unix-kz
+              </a>
             </div>
           </div>
         </div>
