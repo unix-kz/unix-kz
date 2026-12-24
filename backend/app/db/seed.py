@@ -92,7 +92,7 @@ INITIAL_PROJECTS = [
             "Full containerization via Docker Compose",
         ],
         "tech_stack": ["Next.js", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "Docker"],
-        "external_url": None,
+        "external_url": "https://unix-kz.vercel.app/",
     },
     {
         "slug": "awesome-information-systems",
@@ -154,5 +154,11 @@ def seed_database(db: Session) -> None:
     if db.query(Project).count() == 0:
         for item in INITIAL_PROJECTS:
             db.add(Project(**item))
+    else:
+        agency_project = (
+            db.query(Project).filter(Project.slug == "unix-kz-digital-agency").first()
+        )
+        if agency_project and not agency_project.external_url:
+            agency_project.external_url = "https://unix-kz.vercel.app/"
 
     db.commit()

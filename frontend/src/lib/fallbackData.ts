@@ -105,7 +105,7 @@ export const FALLBACK_PROJECTS: ProjectItem[] = [
       "Full containerization via Docker Compose",
     ],
     tech_stack: ["Next.js", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "Docker"],
-    external_url: null,
+    external_url: "https://unix-kz.vercel.app/",
   },
   {
     id: 2,
