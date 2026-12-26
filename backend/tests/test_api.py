@@ -27,7 +27,14 @@ def test_services_seeded():
         assert resp.status_code == 200
         data = resp.json()
         assert len(data) == 3
-        assert data[0]["slug"] == "ai-and-automation"
+        assert data[0]["slug"] == "ai"
+
+        detail = client.get("/api/services/websites")
+        assert detail.status_code == 200
+        assert detail.json()["slug"] == "websites"
+
+        missing = client.get("/api/services/unknown")
+        assert missing.status_code == 404
 
 
 def test_projects_and_detail():

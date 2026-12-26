@@ -27,6 +27,7 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   getServices: () => requestJson<ServiceItem[]>("/api/services"),
+  getService: (slug: string) => requestJson<ServiceItem>(`/api/services/${encodeURIComponent(slug)}`),
   getProjects: (category?: string) => {
     const query = category && category !== "all" ? `?category=${encodeURIComponent(category)}` : "";
     return requestJson<ProjectItem[]>(`/api/projects${query}`);

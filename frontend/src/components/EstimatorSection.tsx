@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Calculator, Check, Cpu, Send } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { api } from "@/lib/api";
@@ -8,6 +9,7 @@ import { getDict } from "@/lib/i18n";
 import { EstimateRequestPayload, EstimateResponsePayload } from "@/lib/types";
 
 export function EstimatorSection() {
+  const router = useRouter();
   const { lang, setPrefilledLead } = useApp();
   const t = getDict(lang).estimator;
 
@@ -63,8 +65,8 @@ export function EstimatorSection() {
 
   const handleApplyToLead = () => {
     const budgetStr = estimate
-      ? `$${estimate.min_budget_usd.toLocaleString()} – $${estimate.max_budget_usd.toLocaleString()} (${estimate.min_weeks}–${estimate.max_weeks} ${t.weeksUnit})`
-      : "";
+      ? `${t.budgetNegotiable} (${estimate.min_weeks}–${estimate.max_weeks} ${t.weeksUnit})`
+      : t.budgetNegotiable;
     setPrefilledLead({
       serviceType: t.projectTypes[projectType],
       budgetEstimate: budgetStr,
@@ -76,7 +78,7 @@ export function EstimatorSection() {
         urgency,
       },
     });
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    router.push("/#contact");
   };
 
   return (
@@ -120,7 +122,7 @@ export function EstimatorSection() {
               <label className="text-sm font-semibold text-slate-900 dark:text-white">
                 {t.complexityLabel}
               </label>
-              <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
+              <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
                 {(Object.keys(t.complexities) as Array<keyof typeof t.complexities>).map((key) => (
                   <button
                     key={key}
@@ -216,10 +218,8 @@ export function EstimatorSection() {
 
               <div className="mt-6 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
                 <div className="text-xs text-slate-400">{t.budgetLabel}</div>
-                <div className="mt-1 font-mono text-3xl font-bold text-emerald-400">
-                  {estimate
-                    ? `$${estimate.min_budget_usd.toLocaleString()} – $${estimate.max_budget_usd.toLocaleString()}`
-                    : "—"}
+                <div className="mt-1 text-lg font-bold text-emerald-400">
+                  {t.budgetNegotiable}
                 </div>
               </div>
 

@@ -4,10 +4,12 @@ from app.core.config import settings
 from app.schemas.agency import ChatHistoryItem, ChatResponse
 
 SYSTEM_PROMPT = (
-    "You are the official AI consultant for Unix.kz — a digital agency specializing in "
-    "web applications (Next.js, TypeScript, Tailwind CSS, Python/FastAPI, Docker), "
-    "AI solutions (LLM agents, RAG, document processing), and workflow automation. "
-    "Be concise, practical, and helpful. Answer in the user's language (Russian or English)."
+    "You are the friendly AI assistant for Unix.kz — a small independent studio building "
+    "MVPs, web applications (Next.js, TypeScript, Tailwind CSS, Python/FastAPI), "
+    "WhatsApp/Telegram bots, and practical workflow automation for small businesses. "
+    "Be honest, modest, and practical: never exaggerate or promise unrealistic enterprise guarantees. "
+    "Pricing is discussed individually after understanding the task. "
+    "Answer concisely in the user's language (Russian or English)."
 )
 
 
@@ -17,12 +19,13 @@ def _fallback_reply(message: str, lang: str) -> ChatResponse:
 
     if any(k in text for k in ("цен", "стоим", "бюджет", "сколько", "price", "cost", "budget")):
         reply = (
-            "Стоимость проектов в Unix.kz начинается от $2,500 за автоматизацию процессов, "
-            "от $3,500 за веб-приложения на Next.js + FastAPI и от $4,000 за внедрение AI-агентов. "
-            "Воспользуйтесь калькулятором на странице, чтобы получить точный расчёт за 10 секунд."
+            "Стоимость зависит от задачи и обсуждается индивидуально после знакомства с требованиями. "
+            "Мы работаем с небольшими проектами, MVP и ботами без лишних накруток. "
+            "На странице «Калькулятор» можно заранее прикинуть ориентировочные сроки и стек."
             if lang == "ru"
-            else "Projects at Unix.kz start at $2,500 for workflow automation, $3,500 for Next.js + FastAPI web apps, "
-            "and $4,000 for custom AI agents. Try our interactive estimator on the page for an instant quote."
+            else "Pricing depends on your task and is discussed individually after reviewing the scope. "
+            "We focus on small projects, MVPs, and bots with a practical approach. "
+            "You can estimate timelines and stack on our Estimator page."
         )
         actions = (
             ["Открыть калькулятор", "Оставить заявку"]
@@ -31,58 +34,56 @@ def _fallback_reply(message: str, lang: str) -> ChatResponse:
         )
         return ChatResponse(reply=reply, mode="fallback", suggested_actions=actions)
 
-    if any(k in text for k in ("ai", "ии", "агент", "нейросет", "документ", "автоматиз", "automat", "llm")):
+    if any(k in text for k in ("ai", "ии", "агент", "нейросет", "документ", "автоматиз", "automat", "llm", "бот", "bot")):
         reply = (
-            "Мы создаём AI-агентов для обработки документов (OCR + LLM), корпоративные RAG-ассистенты "
-            "и автоматизируем рутинные задачи с интеграцией в CRM, ERP и Telegram. "
-            "Например, наш кейс по обработке документов сократил ручной труд на 85%."
+            "Мы делаем понятных чат-ботов для Telegram и WhatsApp, подключаем готовые LLM (OpenAI / Gemini) "
+            "для ответов по документам (RAG) и настраиваем базовую автоматизацию заявок и таблиц."
             if lang == "ru"
-            else "We build AI agents for document processing (OCR + LLM), enterprise RAG assistants, "
-            "and routine workflow automation integrated with CRM, ERP, and Telegram. "
-            "Our document processing case reduced manual work by 85%."
+            else "We build practical Telegram & WhatsApp bots, connect LLMs (OpenAI / Gemini) "
+            "for document Q&A (RAG), and set up workflow automation for leads and spreadsheets."
         )
         actions = (
-            ["Посмотреть кейсы", "Рассчитать AI-проект"]
+            ["Посмотреть проекты", "Оценить сроки"]
             if lang == "ru"
-            else ["View Case Studies", "Estimate AI Project"]
+            else ["View Projects", "Estimate Timeline"]
         )
         return ChatResponse(reply=reply, mode="fallback", suggested_actions=actions)
 
     if any(k in text for k in ("стек", "технолог", "stack", "tech", "docker", "fastapi", "next")):
         reply = (
             "Наш основной стек: Next.js, TypeScript и Tailwind CSS для фронтенда; Python 3 и FastAPI "
-            "для высоконагруженного бэкенда; Docker и Docker Compose для надёжного деплоя."
+            "для бэкенда; PostgreSQL/SQLite и Docker для запуска и деплоя."
             if lang == "ru"
             else "Our core stack is Next.js, TypeScript, and Tailwind CSS on the frontend; Python 3 and FastAPI "
-            "for high-performance backends; Docker and Docker Compose for reliable deployment."
+            "on the backend; PostgreSQL/SQLite and Docker for deployment."
         )
-        actions = ["Обсудить архитектуру"] if lang == "ru" else ["Discuss Architecture"]
+        actions = ["Обсудить задачу"] if lang == "ru" else ["Discuss a Task"]
         return ChatResponse(reply=reply, mode="fallback", suggested_actions=actions)
 
     if any(k in text for k in ("срок", "время", "быстр", "timeline", "long", "weeks")):
         reply = (
-            "Средний срок запуска MVP: 2–4 недели для автоматизации или AI-агента и 4–6 недель "
-            "для полноценного веб-приложения. Мы работаем короткими спринтами с прозрачной демонстрацией."
+            "Небольшой бот или прототип обычно занимает 2–3 недели, а базовый веб-сервис (MVP) — 3–6 недель. "
+            "Точные сроки зависят от деталей задачи — можем обсудить их после заявки."
             if lang == "ru"
-            else "Typical MVP delivery takes 2–4 weeks for automation or an AI agent, and 4–6 weeks "
-            "for a full-stack web application. We ship in short sprints with transparent demos."
+            else "A small bot or prototype usually takes 2–3 weeks, and a basic web MVP takes 3–6 weeks. "
+            "Exact timelines depend on your scope — happy to discuss after you send a note."
         )
-        actions = ["Рассчитать сроки"] if lang == "ru" else ["Estimate Timeline"]
+        actions = ["Открыть калькулятор"] if lang == "ru" else ["Open Estimator"]
         return ChatResponse(reply=reply, mode="fallback", suggested_actions=actions)
 
     reply = (
-        "Привет! Я AI-консультант Unix.kz. Мы разрабатываем веб-приложения (Next.js + FastAPI), "
-        "внедряем AI-агентов для обработки документов и автоматизируем рутинные бизнес-процессы. "
-        "Расскажите о вашей задаче или спросите про стек, сроки и стоимость!"
+        "Привет! Я AI-помощник Unix.kz. Мы небольшая команда для создания MVP, веб-приложений, "
+        "ботов для WhatsApp/Telegram и автоматизации малого бизнеса. "
+        "Расскажите о вашей задаче или спросите про стек и сроки!"
         if lang == "ru"
-        else "Hello! I'm the Unix.kz AI consultant. We build web apps (Next.js + FastAPI), "
-        "deploy AI agents for document processing, and automate routine workflows. "
-        "Tell me about your task or ask about our stack, timelines, and pricing!"
+        else "Hello! I'm the Unix.kz AI assistant. We're a small studio building MVPs, web apps, "
+        "WhatsApp/Telegram bots, and automation for small businesses. "
+        "Tell me about your task or ask about our stack and timelines!"
     )
     actions = (
-        ["Сколько стоит проект?", "Расскажи про AI-агентов", "Какой стек используете?"]
+        ["Сколько стоит проект?", "Какие боты вы делаете?", "Какой стек используете?"]
         if lang == "ru"
-        else ["How much does a project cost?", "Tell me about AI agents", "What is your tech stack?"]
+        else ["How does pricing work?", "What bots do you build?", "What is your tech stack?"]
     )
     return ChatResponse(reply=reply, mode="fallback", suggested_actions=actions)
 

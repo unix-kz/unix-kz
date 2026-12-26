@@ -5,66 +5,68 @@ from app.db.models import Project, Service
 
 INITIAL_SERVICES = [
     {
-        "slug": "ai-and-automation",
+        "slug": "ai",
         "category": "ai",
         "icon": "Bot",
         "title_ru": "AI и Автоматизация",
         "title_en": "AI & Automation",
-        "description_ru": "Внедрение LLM-агентов, интеллектуальная обработка документов, автоматизация рутинных бизнес-процессов и интеграция нейросетей в ваши сервисы.",
-        "description_en": "Deployment of LLM agents, intelligent document processing, workflow automation, and custom neural network integrations.",
+        "description_ru": "Создание AI-агентов, подключение готовых языковых моделей (LLM), поиск по документам (RAG) и базовая автоматизация рутинных задач для малого бизнеса.",
+        "description_en": "Building AI agents, connecting modern LLMs, document search (RAG), and practical workflow automation for small businesses.",
         "features_ru": [
-            "AI-агенты для обработки документов и заявок",
-            "RAG-системы по корпоративной базе знаний",
-            "Автоматизация рутинных операций (CRM, ERP, Telegram)",
-            "Голосовые и текстовые ассистенты 24/7",
+            "AI-агенты для выполнения рутинных сценариев и обработки заявок",
+            "AI-помощники для ответов по вашей базе знаний",
+            "Разбор и структурирование текстов и PDF-документов",
+            "Автоматизация рутинных операций (таблицы, заявки, почта)",
+            "Подключение OpenAI / Gemini API под ваши задачи",
         ],
         "features_en": [
-            "AI agents for document & ticket processing",
-            "RAG systems over corporate knowledge bases",
-            "Routine workflow automation (CRM, ERP, Telegram)",
-            "24/7 text and voice AI assistants",
+            "AI agents for routine workflows and request handling",
+            "AI assistants trained on your knowledge base",
+            "Parsing and structuring text & PDF documents",
+            "Routine workflow automation (sheets, leads, email)",
+            "OpenAI / Gemini API integration for your tasks",
         ],
     },
     {
-        "slug": "web-and-mobile",
+        "slug": "websites",
         "category": "web",
         "icon": "Code2",
-        "title_ru": "Веб и Мобильная разработка",
-        "title_en": "Web & Mobile Development",
-        "description_ru": "Проектирование и разработка высоконагруженных веб-приложений, SaaS-платформ, личных кабинетов и кроссплатформенных мобильных продуктов.",
-        "description_en": "Architecture and engineering of high-load web applications, SaaS platforms, client portals, and cross-platform mobile apps.",
+        "title_ru": "Веб-приложения и MVP",
+        "title_en": "Web Apps & MVPs",
+        "description_ru": "Создание аккуратных веб-приложений, лендингов, небольших сервисов и личных кабинетов для быстрого запуска и проверки идей.",
+        "description_en": "Building clean web applications, landing pages, small SaaS tools, and client portals for rapid MVP launches.",
         "features_ru": [
-            "Next.js, TypeScript и современный UI/UX",
-            "Высокопроизводительные API на Python / FastAPI",
-            "Личные кабинеты, дашборды и B2B-порталы",
-            "Docker, CI/CD и облачная инфраструктура",
+            "Современный интерфейс на Next.js, TypeScript и Tailwind",
+            "Серверная часть на Python / FastAPI и SQL-базах",
+            "Небольшие личные кабинеты, формы и дашборды",
+            "Упаковка в Docker и помощь с запуском в облаке",
         ],
         "features_en": [
-            "Next.js, TypeScript, and modern UI/UX",
-            "High-performance Python / FastAPI backends",
-            "Client portals, dashboards, and B2B platforms",
-            "Docker, CI/CD, and cloud-native deployment",
+            "Modern UI with Next.js, TypeScript, and Tailwind",
+            "Python / FastAPI backends with SQL databases",
+            "Client portals, forms, and lightweight dashboards",
+            "Docker setup and cloud deployment support",
         ],
     },
     {
-        "slug": "whatsapp-telegram-bot",
+        "slug": "bots",
         "category": "automation",
         "icon": "MessageSquare",
         "title_ru": "WhatsApp / Telegram Bot",
         "title_en": "WhatsApp / Telegram Bot",
-        "description_ru": "Разработка умных чат-ботов и AI-менеджеров для WhatsApp и Telegram: автоответы 24/7, приём заказов, запись клиентов и интеграция с CRM.",
-        "description_en": "Custom chatbots and AI sales/support assistants for WhatsApp and Telegram: 24/7 instant replies, order intake, booking, and CRM sync.",
+        "description_ru": "Разработка чат-ботов для WhatsApp и Telegram: ответы на частые вопросы, приём заявок, уведомления и отправка данных в таблицы или CRM.",
+        "description_en": "Custom chatbots for WhatsApp and Telegram: FAQ replies, order/lead intake, notifications, and syncing with sheets or CRM.",
         "features_ru": [
-            "AI-консультанты в WhatsApp и Telegram 24/7",
-            "Приём заявок, оплат и онлайн-запись клиентов",
-            "Интеграция с AmoCRM, Bitrix24, 1С и Google Sheets",
-            "Рассылки, уведомления и сценарии автоворонок",
+            "Боты-консультанты в Telegram и WhatsApp",
+            "Приём заявок и запись клиентов с уведомлениями",
+            "Сохранение данных в Google Sheets, БД или CRM",
+            "Подключение AI для живых ответов на вопросы",
         ],
         "features_en": [
-            "24/7 AI assistants in WhatsApp & Telegram",
-            "Order intake, payments, and client booking",
-            "AmoCRM, Bitrix24, ERP, and Google Sheets sync",
-            "Automated notifications, broadcasts, and funnels",
+            "Assistant bots in Telegram & WhatsApp",
+            "Lead intake and client booking with alerts",
+            "Syncing data to Google Sheets, DB, or CRM",
+            "Optional AI integration for natural replies",
         ],
     },
 ]
@@ -73,23 +75,23 @@ INITIAL_PROJECTS = [
     {
         "slug": "unix-kz-digital-agency",
         "category": "web",
-        "title_ru": "Unix.kz — Digital Agency App",
-        "title_en": "Unix.kz — Digital Agency App",
-        "summary_ru": "Флагманская платформа цифрового агентства с гибридным AI-ассистентом, интерактивным калькулятором стоимости и автоматизацией лидов.",
-        "summary_en": "Flagship digital agency platform featuring a hybrid AI assistant, interactive project estimator, and automated lead routing.",
-        "challenge_ru": "Создать быструю, технологичную витрину агентства, которая не просто рассказывает об услугах, но и сразу демонстрирует компетенции в AI и веб-разработке.",
-        "challenge_en": "Build a fast, high-tech agency platform that goes beyond static brochures by demonstrating AI and web engineering capabilities live.",
-        "solution_ru": "Реализован двуязычный интерфейс на Next.js + Tailwind CSS с поддержкой Dark/Light тем, бэкендом на FastAPI, калькулятором оценки и гибридным AI-чатом.",
-        "solution_en": "Engineered a bilingual Next.js + Tailwind CSS frontend with Dark/Light themes, FastAPI backend, project estimator, and hybrid AI assistant.",
+        "title_ru": "Unix.kz — Веб-платформа студии",
+        "title_en": "Unix.kz — Studio Web Platform",
+        "summary_ru": "Собственный веб-проект нашей студии: двуязычный сайт (RU/EN) с формой заявок, калькулятором сроков и встроенным AI-помощником.",
+        "summary_en": "Our own studio web project: a bilingual (RU/EN) site featuring an inquiry form, timeline estimator, and built-in AI assistant.",
+        "challenge_ru": "Сделать лёгкий, понятный сайт-визитку и на практике отработать связку Next.js, FastAPI, базы данных PostgreSQL и деплоя.",
+        "challenge_en": "Build a clean, practical studio site while practicing a full Next.js, FastAPI, PostgreSQL, and cloud deployment workflow.",
+        "solution_ru": "Реализован интерфейс на Next.js + Tailwind CSS с переключением тёмной/светлой темы, API на FastAPI, сохранение заявок в БД и автодеплой через GitHub Actions.",
+        "solution_en": "Implemented a Next.js + Tailwind CSS frontend with Dark/Light themes, FastAPI backend, database lead storage, and GitHub Actions CI/CD.",
         "results_ru": [
-            "Время первичной квалификации лида сокращено до 2 минут",
-            "Мгновенный расчёт ориентировочного бюджета и сроков",
-            "Полная контейнеризация через Docker Compose",
+            "Рабочий сайт с поддержкой RU/EN и тёмной/светлой темы",
+            "Форма заявок с сохранением в PostgreSQL и опцией Telegram-уведомлений",
+            "Автоматическая проверка тестами и деплой на Vercel + Render",
         ],
         "results_en": [
-            "Initial lead qualification reduced to under 2 minutes",
-            "Instant budget and timeline estimation",
-            "Full containerization via Docker Compose",
+            "Live bilingual (RU/EN) site with Dark/Light theme switching",
+            "Lead form backed by PostgreSQL with optional Telegram alerts",
+            "Automated test pipeline and deployment to Vercel + Render",
         ],
         "tech_stack": ["Next.js", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "Docker"],
         "external_url": "https://unix-kz.vercel.app/",
@@ -99,74 +101,83 @@ INITIAL_PROJECTS = [
         "category": "web",
         "title_ru": "Awesome Information Systems",
         "title_en": "Awesome Information Systems",
-        "summary_ru": "Веб-приложение и структурированный каталог современных информационных систем, архитектурных паттернов и корпоративных решений.",
-        "summary_en": "Web application and curated directory of modern information systems, architectural patterns, and enterprise tooling.",
-        "challenge_ru": "Систематизировать разрозненные инструменты для построения информационных систем в удобном интерактивном интерфейсе с быстрым поиском.",
-        "challenge_en": "Organize fragmented information system tools and resources into a clean, searchable interactive web experience.",
-        "solution_ru": "Разработано лёгкое и быстрое веб-приложение с категоризацией, адаптивной вёрсткой и мгновенной фильтрацией разделов.",
-        "solution_en": "Built a fast, lightweight web application with structured categorization, responsive layout, and instant filtering.",
+        "summary_ru": "Учебная платформа по информационным системам: программирование, DevOps и автоматизация.",
+        "summary_en": "Educational platform for information systems: programming, DevOps, and automation.",
+        "challenge_ru": "Собрать разрозненные учебные и рабочие материалы по информационным системам в одном удобном веб-интерфейсе.",
+        "challenge_en": "Organize scattered study and reference materials on information systems into a single clean web interface.",
+        "solution_ru": "Разработано лёгкое статическое веб-приложение с группировкой по темам и адаптивной вёрсткой, размещённое на GitHub Pages.",
+        "solution_en": "Built a lightweight static web app with topic grouping and responsive layout, hosted on GitHub Pages.",
         "results_ru": [
-            "Быстрый доступ к проверенным архитектурным решениям",
-            "Высокая скорость загрузки и отзывчивый интерфейс",
-            "Удобная навигация по доменам информационных систем",
+            "Удобная структура разделов и быстрый поиск материалов",
+            "Адаптивный интерфейс для десктопа и мобильных устройств",
+            "Опубликовано и доступно онлайн на GitHub Pages",
         ],
         "results_en": [
-            "Rapid access to vetted architectural solutions",
-            "Sub-second load times and responsive UX",
-            "Intuitive navigation across information system domains",
+            "Clean section structure for quick reference",
+            "Responsive layout for desktop and mobile devices",
+            "Published and accessible online via GitHub Pages",
         ],
-        "tech_stack": ["TypeScript", "React", "Modern Web", "UI/UX"],
+        "tech_stack": ["Python", "Zensical", "GitHub Actions"],
         "external_url": "https://tony-json.github.io/info.sys/",
     },
     {
         "slug": "ai-agents-document-processing",
         "category": "ai",
-        "title_ru": "AI-агенты для обработки документов",
-        "title_en": "AI Agents for Document Processing",
-        "summary_ru": "Мультиагентная система на базе LLM и OCR для автоматического извлечения данных из договоров, счетов и накладных с валидацией в ERP.",
-        "summary_en": "Multi-agent LLM and OCR pipeline for automated extraction, classification, and ERP validation of contracts and invoices.",
-        "challenge_ru": "Сотрудники тратили десятки часов в неделю на ручную проверку PDF-документов, сверку реквизитов и перенос позиций в учётную систему.",
-        "challenge_en": "Teams spent dozens of hours weekly manually reviewing PDF documents, verifying entities, and entering line items into ERP.",
-        "solution_ru": "Создан конвейер AI-агентов на Python и FastAPI: классификация документа, извлечение структурированного JSON, проверка по бизнес-правилам и отправка в ERP.",
-        "solution_en": "Built a Python + FastAPI multi-agent pipeline: document classification, structured JSON extraction, business-rule validation, and ERP sync.",
+        "title_ru": "Прототип: AI-разбор документов",
+        "title_en": "Prototype: AI Document Parsing",
+        "summary_ru": "R&D-прототип на Python и FastAPI для извлечения текста и ключевых полей из PDF-документов (договоров, счетов) в формат JSON.",
+        "summary_en": "R&D prototype built with Python and FastAPI for extracting text and key fields from PDF documents into structured JSON.",
+        "challenge_ru": "Изучить на практике, как можно автоматически извлекать реквизиты, даты и суммы из типовых документов, чтобы не переносить их вручную.",
+        "challenge_en": "Explore in practice how to automatically extract entities, dates, and amounts from standard documents to reduce manual entry.",
+        "solution_ru": "Собран пайплайн обработки: чтение текста из PDF, передача в LLM со строгим JSON-шаблоном и базовая проверка полученных полей на Python.",
+        "solution_en": "Built a processing pipeline: PDF text extraction, LLM prompting with a strict JSON schema, and basic Python field validation.",
         "results_ru": [
-            "Сокращение ручного труда на обработку документов на 85%",
-            "Точность извлечения ключевых полей свыше 97%",
-            "Обработка пакета из 100 документов менее чем за 3 минуты",
+            "Рабочий прототип преобразования неструктурированного текста в JSON",
+            "Отделена логика валидации и проверки обязательных полей",
+            "Готовая основа для интеграции с таблицами, БД или Telegram-ботом",
         ],
         "results_en": [
-            "85% reduction in manual document processing time",
-            "Over 97% accuracy on key field extraction",
-            "Batch of 100 documents processed in under 3 minutes",
+            "Working prototype converting unstructured text into JSON",
+            "Separated validation layer for checking required fields",
+            "Ready foundation for integrating with spreadsheets, DBs, or Telegram bots",
         ],
-        "tech_stack": ["Python", "FastAPI", "LLM Agents", "OCR", "PostgreSQL", "Docker"],
+        "tech_stack": ["Python", "FastAPI", "LLM API", "OCR", "Docker"],
         "external_url": None,
     },
 ]
 
 
 def seed_database(db: Session) -> None:
-    """Populate initial services and projects if tables are empty."""
+    """Populate or sync initial services and projects."""
     if db.query(Service).count() == 0:
         for item in INITIAL_SERVICES:
             db.add(Service(**item))
     else:
-        legacy_service = (
-            db.query(Service).filter(Service.slug == "custom-integrations").first()
-        )
-        if legacy_service:
-            bot_service = INITIAL_SERVICES[2]
-            for key, value in bot_service.items():
-                setattr(legacy_service, key, value)
+        slug_migration = {
+            "ai-and-automation": "ai",
+            "web-and-mobile": "websites",
+            "whatsapp-telegram-bot": "bots",
+            "custom-integrations": "bots",
+        }
+        for old_slug, new_slug in slug_migration.items():
+            legacy = db.query(Service).filter(Service.slug == old_slug).first()
+            if legacy and not db.query(Service).filter(Service.slug == new_slug).first():
+                legacy.slug = new_slug
+
+        for item in INITIAL_SERVICES:
+            existing = db.query(Service).filter(Service.slug == item["slug"]).first()
+            if existing:
+                for key, value in item.items():
+                    setattr(existing, key, value)
 
     if db.query(Project).count() == 0:
         for item in INITIAL_PROJECTS:
             db.add(Project(**item))
     else:
-        agency_project = (
-            db.query(Project).filter(Project.slug == "unix-kz-digital-agency").first()
-        )
-        if agency_project and not agency_project.external_url:
-            agency_project.external_url = "https://unix-kz.vercel.app/"
+        for item in INITIAL_PROJECTS:
+            existing = db.query(Project).filter(Project.slug == item["slug"]).first()
+            if existing:
+                for key, value in item.items():
+                    setattr(existing, key, value)
 
     db.commit()

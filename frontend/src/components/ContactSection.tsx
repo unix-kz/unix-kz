@@ -73,10 +73,26 @@ export function ContactSection() {
 
           <div className="mt-8 space-y-3 rounded-2xl border border-slate-200 bg-white p-5 font-mono text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
             <div>
-              <span className="text-cyan-500">stack:</span> Next.js · TypeScript · FastAPI · Docker
+              <span className="text-cyan-500">whatsapp:</span>{" "}
+              <a
+                href="https://wa.me/77759009757"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-slate-300 underline-offset-4 transition hover:text-cyan-500 dark:decoration-slate-700"
+              >
+                +7 775 900 97 57
+              </a>
             </div>
             <div>
-              <span className="text-cyan-500">focus:</span> Web Apps · AI Agents · Automation
+              <span className="text-cyan-500">instagram:</span>{" "}
+              <a
+                href="https://www.instagram.com/unix.kz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-slate-300 underline-offset-4 transition hover:text-cyan-500 dark:decoration-slate-700"
+              >
+                instagram.com/unix.kz
+              </a>
             </div>
             <div>
               <span className="text-cyan-500">email:</span>{" "}
@@ -180,7 +196,7 @@ export function ContactSection() {
                   type="text"
                   value={budgetEstimate}
                   onChange={(e) => setBudgetEstimate(e.target.value)}
-                  placeholder="$3,500 – $8,000"
+                  placeholder={t.budgetPlaceholder}
                   className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-cyan-500 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
                 />
               </div>

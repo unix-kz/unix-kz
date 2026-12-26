@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Bot, CheckCircle2, Code2, MessageSquare, Workflow } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Bot, CheckCircle2, Code2, MessageSquare, Workflow } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { getDict } from "@/lib/i18n";
 import { ServiceItem } from "@/lib/types";
@@ -49,7 +50,7 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {desc}
                 </p>
-                <ul className="mt-5 space-y-2.5 border-t border-slate-200/70 pt-5 dark:border-slate-800/70">
+                <ul className="mt-5 flex-1 space-y-2.5 border-t border-slate-200/70 pt-5 dark:border-slate-800/70">
                   {features.map((feat) => (
                     <li
                       key={feat}
@@ -60,6 +61,16 @@ export function ServicesSection({ services }: { services: ServiceItem[] }) {
                     </li>
                   ))}
                 </ul>
+
+                <div className="mt-6 border-t border-slate-200/70 pt-4 dark:border-slate-800/70">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-600 transition hover:text-cyan-500 dark:text-cyan-400"
+                  >
+                    {t.detailsBtn}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
             );
           })}

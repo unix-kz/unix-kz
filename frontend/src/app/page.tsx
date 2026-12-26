@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { HeroSection } from "@/components/HeroSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
-import { EstimatorSection } from "@/components/EstimatorSection";
 import { ContactSection } from "@/components/ContactSection";
 import { api } from "@/lib/api";
 import { FALLBACK_PROJECTS, FALLBACK_SERVICES } from "@/lib/fallbackData";
@@ -35,7 +34,6 @@ export default function HomePage() {
       <HeroSection />
       <ServicesSection services={services} />
       <ProjectsSection projects={projects} />
-      <EstimatorSection />
       <ContactSection />
     </>
   );
