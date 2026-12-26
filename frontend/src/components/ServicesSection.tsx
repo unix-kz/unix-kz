@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Bot, CheckCircle2, Code2, Workflow } from "lucide-react";
+import { Bot, CheckCircle2, Code2, MessageSquare, Workflow } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { getDict } from "@/lib/i18n";
 import { ServiceItem } from "@/lib/types";
@@ -9,6 +9,7 @@ import { ServiceItem } from "@/lib/types";
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Bot,
   Code2,
+  MessageSquare,
   Workflow,
 };
 

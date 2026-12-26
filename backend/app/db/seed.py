@@ -47,24 +47,24 @@ INITIAL_SERVICES = [
         ],
     },
     {
-        "slug": "custom-integrations",
+        "slug": "whatsapp-telegram-bot",
         "category": "automation",
-        "icon": "Workflow",
-        "title_ru": "Системная интеграция и API",
-        "title_en": "System Integration & APIs",
-        "description_ru": "Связываем разрозненные корпоративные системы, 1С, CRM, платёжные шлюзы и аналитику в единый надёжный цифровой контур.",
-        "description_en": "Connecting fragmented enterprise systems, ERPs, CRMs, payment gateways, and analytics into a unified digital pipeline.",
+        "icon": "MessageSquare",
+        "title_ru": "WhatsApp / Telegram Bot",
+        "title_en": "WhatsApp / Telegram Bot",
+        "description_ru": "Разработка умных чат-ботов и AI-менеджеров для WhatsApp и Telegram: автоответы 24/7, приём заказов, запись клиентов и интеграция с CRM.",
+        "description_en": "Custom chatbots and AI sales/support assistants for WhatsApp and Telegram: 24/7 instant replies, order intake, booking, and CRM sync.",
         "features_ru": [
-            "Разработка и документирование REST / GraphQL API",
-            "Синхронизация CRM, складских систем и аналитики",
-            "Отказоустойчивые очереди задач и вебхуки",
-            "Мониторинг, логирование и аудит безопасности",
+            "AI-консультанты в WhatsApp и Telegram 24/7",
+            "Приём заявок, оплат и онлайн-запись клиентов",
+            "Интеграция с AmoCRM, Bitrix24, 1С и Google Sheets",
+            "Рассылки, уведомления и сценарии автоворонок",
         ],
         "features_en": [
-            "REST / GraphQL API design & documentation",
-            "CRM, inventory, and analytics synchronization",
-            "Fault-tolerant task queues and webhooks",
-            "Observability, logging, and security audits",
+            "24/7 AI assistants in WhatsApp & Telegram",
+            "Order intake, payments, and client booking",
+            "AmoCRM, Bitrix24, ERP, and Google Sheets sync",
+            "Automated notifications, broadcasts, and funnels",
         ],
     },
 ]
@@ -150,6 +150,14 @@ def seed_database(db: Session) -> None:
     if db.query(Service).count() == 0:
         for item in INITIAL_SERVICES:
             db.add(Service(**item))
+    else:
+        legacy_service = (
+            db.query(Service).filter(Service.slug == "custom-integrations").first()
+        )
+        if legacy_service:
+            bot_service = INITIAL_SERVICES[2]
+            for key, value in bot_service.items():
+                setattr(legacy_service, key, value)
 
     if db.query(Project).count() == 0:
         for item in INITIAL_PROJECTS:
