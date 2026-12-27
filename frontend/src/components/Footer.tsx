@@ -10,18 +10,16 @@ export function Footer() {
   const t = getDict(lang).footer;
 
   return (
-    <footer className="border-t border-slate-200/80 bg-white py-10 dark:border-slate-800/80 dark:bg-slate-950">
+    <footer className="border-t border-[#d0d7de] bg-[#f6f8fa] py-10 dark:border-[#30363d] dark:bg-[#010409]">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
         <div>
-          <div className="flex items-center gap-2 font-mono text-base font-bold text-slate-900 dark:text-white">
-            <BrandLogo className="h-6 w-6 rounded-lg" />
-            <span>
-              Unix<span className="text-cyan-500">.kz</span>
-            </span>
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#1f2328] dark:text-[#e6edf3]">
+            <BrandLogo className="h-6 w-6" />
+            <span>Unix.kz</span>
           </div>
-          <p className="mt-2 max-w-md text-xs text-slate-600 dark:text-slate-400">{t.tagline}</p>
+          <p className="mt-2 max-w-md text-xs text-[#656d76] dark:text-[#8b949e]">{t.tagline}</p>
         </div>
-        <div className="text-xs text-slate-500 dark:text-slate-400">
+        <div className="text-xs text-[#656d76] dark:text-[#8b949e]">
           © {new Date().getFullYear()} Unix.kz. {t.rights}
         </div>
       </div>

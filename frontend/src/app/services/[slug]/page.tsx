@@ -39,8 +39,13 @@ export default function ServiceDetailPage() {
   if (!service) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-24 text-center">
-        <h1 className="text-2xl font-bold">Service not found</h1>
-        <Link href="/#services" className="mt-4 inline-block text-cyan-500 hover:underline">
+        <h1 className="text-2xl font-semibold text-[#1f2328] dark:text-[#e6edf3]">
+          Service not found
+        </h1>
+        <Link
+          href="/#services"
+          className="mt-4 inline-block text-sm text-[#0969da] hover:underline dark:text-[#58a6ff]"
+        >
           {t.backBtn}
         </Link>
       </div>
@@ -51,6 +56,7 @@ export default function ServiceDetailPage() {
   const title = lang === "ru" ? service.title_ru : service.title_en;
   const description = lang === "ru" ? service.description_ru : service.description_en;
   const features = lang === "ru" ? service.features_ru : service.features_en;
+  const isAi = service.category === "ai";
 
   const handleDiscuss = () => {
     setPrefilledLead({ serviceType: title });
@@ -61,36 +67,42 @@ export default function ServiceDetailPage() {
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
       <Link
         href="/#services"
-        className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-cyan-500 dark:text-slate-400"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#656d76] transition hover:text-[#0969da] dark:text-[#8b949e] dark:hover:text-[#58a6ff]"
       >
         <ArrowLeft className="h-4 w-4" />
         {t.backBtn}
       </Link>
 
       <div className="mt-8 flex items-center gap-4">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500/15 to-emerald-500/15 text-cyan-600 ring-1 ring-cyan-500/20 dark:text-cyan-400">
-          <Icon className="h-7 w-7" />
+        <div
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-md border ${
+            isAi
+              ? "border-[#8250df]/30 bg-[#8250df]/10 text-[#8250df] dark:border-[#8957e5]/40 dark:bg-[#8957e5]/15 dark:text-[#a371f7]"
+              : "border-[#d0d7de] bg-[#f6f8fa] text-[#0969da] dark:border-[#30363d] dark:bg-[#161b22] dark:text-[#58a6ff]"
+          }`}
+        >
+          <Icon className="h-6 w-6" />
         </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+        <h1 className="text-3xl font-semibold tracking-tight text-[#1f2328] dark:text-[#e6edf3] sm:text-4xl">
           {title}
         </h1>
       </div>
 
-      <p className="mt-5 text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+      <p className="mt-5 text-base leading-relaxed text-[#656d76] dark:text-[#8b949e] sm:text-lg">
         {description}
       </p>
 
-      <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60">
-        <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+      <div className="mt-8 rounded-md border border-[#d0d7de] bg-white p-6 dark:border-[#30363d] dark:bg-[#161b22]">
+        <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-[#656d76] dark:text-[#8b949e]">
           {t.featuresTitle}
         </h2>
         <ul className="mt-4 space-y-3">
           {features.map((feat) => (
             <li
               key={feat}
-              className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-200"
+              className="flex items-start gap-2.5 text-sm text-[#1f2328] dark:text-[#e6edf3]"
             >
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1a7f37] dark:text-[#3fb950]" />
               <span>{feat}</span>
             </li>
           ))}
@@ -101,7 +113,7 @@ export default function ServiceDetailPage() {
         <button
           type="button"
           onClick={handleDiscuss}
-          className="rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-cyan-500/20 transition hover:opacity-95"
+          className="rounded-md border border-[#1f883d] bg-[#1f883d] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#1a7f37] dark:border-[#238636] dark:bg-[#238636] dark:hover:bg-[#2ea043]"
         >
           {t.discussBtn}
         </button>

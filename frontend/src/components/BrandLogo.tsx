@@ -15,8 +15,8 @@ export function BrandLogo({ className = "h-9 w-9" }: { className?: string }) {
     >
       <defs>
         <linearGradient id={gradId} x1="8" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#06B6D4" />
-          <stop offset="100%" stopColor="#10B981" />
+          <stop offset="0%" stopColor="#58a6ff" />
+          <stop offset="100%" stopColor="#8957e5" />
         </linearGradient>
         <mask id={maskId}>
           <rect width="64" height="64" fill="white" />

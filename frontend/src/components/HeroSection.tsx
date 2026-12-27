@@ -11,36 +11,35 @@ export function HeroSection() {
   const t = getDict(lang).hero;
 
   return (
-    <section className="relative overflow-hidden border-b border-slate-200/70 bg-tech-grid py-20 dark:border-slate-800/70 sm:py-28">
-      <div className="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-cyan-500/15 blur-3xl" />
+    <section className="gh-hero-glow border-b border-[#d0d7de] py-20 dark:border-[#30363d] sm:py-28">
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300">
-          <Sparkles className="h-3.5 w-3.5" />
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d0d7de] bg-[#f6f8fa] px-3.5 py-1 text-xs font-medium text-[#1f2328] dark:border-[#30363d] dark:bg-[#161b22] dark:text-[#e6edf3]">
+          <Sparkles className="h-3.5 w-3.5 text-[#8250df] dark:text-[#a371f7]" />
           {t.badge}
         </div>
 
-        <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl">
+        <h1 className="text-4xl font-semibold tracking-tight text-[#1f2328] dark:text-[#e6edf3] sm:text-5xl lg:text-6xl">
           {t.titleStart}{" "}
-          <span className="bg-gradient-to-r from-cyan-500 via-emerald-400 to-violet-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#0969da] to-[#8250df] bg-clip-text text-transparent dark:from-[#58a6ff] dark:to-[#a371f7]">
             {t.titleAccent}
           </span>
         </h1>
 
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#656d76] dark:text-[#8b949e] sm:text-lg">
           {t.subtitle}
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/estimator"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/25 transition hover:opacity-95"
+            className="inline-flex items-center gap-2 rounded-md border border-[#1f883d] bg-[#1f883d] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#1a7f37] dark:border-[#238636] dark:bg-[#238636] dark:hover:bg-[#2ea043]"
           >
             {t.primaryCta}
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-6 py-3.5 text-sm font-semibold text-slate-800 backdrop-blur transition hover:border-cyan-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200"
+            className="inline-flex items-center gap-2 rounded-md border border-[#d0d7de] bg-[#f6f8fa] px-5 py-2.5 text-sm font-medium text-[#1f2328] transition hover:bg-[#f3f4f6] dark:border-[#30363d] dark:bg-[#21262d] dark:text-[#e6edf3] dark:hover:border-[#8b949e]"
           >
             {t.secondaryCta}
           </Link>

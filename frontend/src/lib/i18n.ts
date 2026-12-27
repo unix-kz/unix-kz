@@ -111,6 +111,7 @@ export const translations = {
       successTitle: "Заявка успешно отправлена!",
       successText: "Мы сохранили ваше обращение и скоро свяжемся с вами.",
       errorText: "Не удалось отправить заявку. Проверьте поля или попробуйте позже.",
+      addressValue: "Назарбаева, 20, Шымкент",
     },
     chat: {
       title: "Unix.kz AI-помощник",
@@ -238,6 +239,7 @@ export const translations = {
       successTitle: "Inquiry submitted successfully!",
       successText: "We have saved your request and will get back to you shortly.",
       errorText: "Failed to submit inquiry. Please check your inputs or try again.",
+      addressValue: "Nazarbayeva 20, Shymkent",
     },
     chat: {
       title: "Unix.kz AI Assistant",
