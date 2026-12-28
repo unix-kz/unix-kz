@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { getDict } from "@/lib/i18n";
 
@@ -13,8 +13,11 @@ export function HeroSection() {
   return (
     <section className="gh-hero-glow border-b border-[#d0d7de] py-20 dark:border-[#30363d] sm:py-28">
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d0d7de] bg-[#f6f8fa] px-3.5 py-1 text-xs font-medium text-[#1f2328] dark:border-[#30363d] dark:bg-[#161b22] dark:text-[#e6edf3]">
-          <Sparkles className="h-3.5 w-3.5 text-[#8250df] dark:text-[#a371f7]" />
+        <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#d0d7de] bg-[#f6f8fa] px-3.5 py-1 text-xs font-medium text-[#1f2328] dark:border-[#30363d] dark:bg-[#161b22] dark:text-[#e6edf3]">
+          <span className="relative flex h-2 w-2" aria-hidden="true">
+            <span className="gh-status-pulse absolute inline-flex h-full w-full rounded-full bg-[#3fb950]" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#1a7f37] dark:bg-[#3fb950]" />
+          </span>
           {t.badge}
         </div>
 
@@ -31,7 +34,7 @@ export function HeroSection() {
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/estimator"
+            href="/#contact"
             className="inline-flex items-center gap-2 rounded-md border border-[#1f883d] bg-[#1f883d] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#1a7f37] dark:border-[#238636] dark:bg-[#238636] dark:hover:bg-[#2ea043]"
           >
             {t.primaryCta}

@@ -20,7 +20,7 @@ export const translations = {
       titleAccent: "ботов и автоматизацию для MVP",
       subtitle:
         "Мы — Unix.kz, Цифровое агентство, специализирующееся на реализации цифровых проектов",
-      primaryCta: "Оценить сроки и стек",
+      primaryCta: "Обсудить проект",
       secondaryCta: "Смотреть проекты",
     },
     services: {
@@ -148,7 +148,7 @@ export const translations = {
       titleAccent: "bots & automation for MVPs",
       subtitle:
         "We are Unix.kz — a digital agency specializing in delivering digital projects.",
-      primaryCta: "Estimate Timeline & Stack",
+      primaryCta: "Discuss Project",
       secondaryCta: "View Projects",
     },
     services: {

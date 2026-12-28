@@ -15,7 +15,6 @@ export function Navbar() {
 
   const navItems = [
     { href: "/#projects", label: t.nav.projects },
-    { href: "/estimator", label: t.nav.estimator },
     { href: "/#contact", label: t.nav.contact },
   ];
 
